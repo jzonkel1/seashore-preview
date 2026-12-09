@@ -110,6 +110,7 @@ p{margin:0;text-wrap:pretty}
 .ev__links{display:flex;gap:18px;margin-top:20px;font-weight:600;font-size:15px}
 .ev__links a{color:var(--navy);text-underline-offset:4px}
 .ev__tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--sea);color:var(--ink);font:600 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:2px solid var(--navy);white-space:nowrap}
+.field.is-bad{border-color:#A33A2E}
 .field{width:100%;min-height:50px;border:2px solid var(--navy);border-radius:12px;background:var(--paper);padding:0 16px;font:400 16px var(--body);color:var(--ink)}
 textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 
@@ -181,6 +182,49 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 .ftr .social__a{border-color:rgba(253,246,231,.5);color:var(--cream)}
 .ftr .social__a:hover{background:var(--cream);color:var(--navy);text-decoration:none}
 
+/* booking wizard */
+.book__grid{grid-template-columns:1fr 1fr;grid-template-areas:"intro form" "how form";row-gap:0}
+.book__intro{grid-area:intro}
+.book__how{grid-area:how}
+.qwiz{grid-area:form}
+.book__area{margin-top:18px;font-size:16px;color:var(--ink)}
+.qwiz__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.qwiz__count{font:600 14px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--sea-deep);white-space:nowrap}
+.qwiz__bar{height:8px;border-radius:99px;background:var(--sea-soft);margin:14px 0 22px;overflow:hidden}
+.qwiz__bar i{display:block;height:100%;width:20%;background:var(--navy);border-radius:99px;transition:width .3s ease}
+.qwiz__step{display:none;border:0;margin:0;padding:0;min-width:0}
+.qwiz__step.is-on{display:block}
+.qwiz legend{font:400 27px/1.15 var(--display);color:var(--navy);margin-bottom:16px;padding:0}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qopt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:12px;border:2px solid var(--navy);border-radius:16px;background:var(--paper);color:var(--navy);font:600 16px/1.2 var(--body);text-align:center;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.qopt:hover{background:var(--cream-2)}
+.qopt:active{transform:scale(.98)}
+.qopt.is-picked{background:var(--sea-soft);box-shadow:inset 0 0 0 2px var(--navy)}
+.qopt--icon{flex-direction:column;min-height:104px;gap:8px}
+.qopt svg{width:34px;height:34px;fill:var(--sea-deep);flex:none}
+.qlabel{display:block;font:600 14px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:14px 0 8px}
+.qlabel em{font-style:normal;color:#6B7C8A;letter-spacing:.06em;text-transform:none;font-family:var(--body);font-weight:400}
+.qwiz textarea.field{min-height:96px;padding:12px 16px}
+.qwiz .qnext{width:100%;margin-top:20px}
+.qlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--navy);font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.qwiz__far{background:var(--sea-soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:4px}
+.qwiz__err{color:#A33A2E;font-size:15px;margin-top:12px}
+.qwiz__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px;color:#6B7C8A}
+.qwiz__foot span{margin-left:auto}
+.qback{background:none;border:0;padding:8px 0;color:var(--navy);font:600 15px var(--body);cursor:pointer}
+.qwiz__done{text-align:center;padding:18px 0 6px}
+.qwiz__done img{width:86px;margin:0 auto 12px}
+.qwiz__done h3{font-size:32px;margin-bottom:8px}
+.qwiz__prev{margin-top:12px;font-size:14px;color:#6B7C8A}
+.qwiz__hp{position:absolute;left:-9999px}
+.qwiz.is-done .qwiz__top,.qwiz.is-done .qwiz__bar,.qwiz.is-done .qwiz__foot{display:none}
+@media (max-width:820px){
+  .book__grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "how";row-gap:30px}
+  .qwiz legend{font-size:25px}
+}
+@media (max-width:380px){
+  .qopt--icon{min-height:96px;font-size:15px}
+}
 @media (max-width:1000px){
   .nav{display:none}
   .menu-btn{display:inline-flex}
@@ -338,43 +382,81 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 </section>
 
 <section class="section book" id="book">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cake" viewBox="0 0 24 24"><path fill="currentColor" d="M4 22q-.425 0-.712-.288T3 21v-4q0-.825.588-1.412T5 15h14q.825 0 1.413.588T21 17v4q0 .425-.288.713T20 22zm1-9v-3q0-.825.588-1.412T7 8h4V6.55q-.45-.3-.725-.725T10 4.8q0-.375.15-.738t.45-.662L12 2l1.4 1.4q.3.3.45.662T14 4.8q0 .6-.275 1.025T13 6.55V8h4q.825 0 1.413.587T19 10v3z"/></symbol><symbol id="i-favorite" viewBox="0 0 24 24"><path fill="currentColor" d="m12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812T2.388 10.4T2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412t-2.625 2.963T13.45 19.7z"/></symbol><symbol id="i-school" viewBox="0 0 24 24"><path fill="currentColor" d="M21 17v-6.9L12 15L1 9l11-6l11 6v8zm-9 4l-7-3.8v-5l7 3.8l7-3.8v5z"/></symbol><symbol id="i-celebration" viewBox="0 0 24 24"><path fill="currentColor" d="M2 22L7 8l9 9zm12.55-9.45L13.5 11.5l5.6-5.6q.8-.8 1.925-.8t1.925.8l.6.6l-1.05 1.05l-.6-.6q-.35-.35-.875-.35t-.875.35zm-4-4L9.5 7.5l.6-.6q.35-.35.35-.85t-.35-.85l-.65-.65L10.5 3.5l.65.65q.8.8.8 1.9t-.8 1.9zm2 2L11.5 9.5l3.6-3.6q.35-.35.35-.875t-.35-.875l-1.6-1.6l1.05-1.05l1.6 1.6q.8.8.8 1.925t-.8 1.925zm4 4L15.5 13.5l1.6-1.6q.8-.8 1.925-.8t1.925.8l1.6 1.6l-1.05 1.05l-1.6-1.6q-.35-.35-.875-.35t-.875.35z"/></symbol><symbol id="i-storefront" viewBox="0 0 24 24"><path fill="currentColor" d="M21.025 11.05V19q0 .825-.587 1.413T19.025 21h-14q-.825 0-1.412-.587T3.025 19v-7.95q-.575-.525-.887-1.35t-.013-1.8l1.05-3.4q.2-.65.713-1.075T5.075 3h13.9q.675 0 1.175.413t.725 1.087l1.05 3.4q.3.975-.012 1.775t-.888 1.375m-6.8-1.05q.675 0 1.025-.462t.275-1.038l-.55-3.5h-1.95v3.7q0 .525.35.913t.85.387m-4.5 0q.575 0 .938-.388t.362-.912V5h-1.95l-.55 3.5q-.1.6.262 1.05t.938.45m-4.45 0q.45 0 .787-.325t.413-.825L7.025 5h-1.95l-1 3.35q-.15.5.162 1.075T5.275 10m13.5 0q.725 0 1.05-.575t.15-1.075L18.925 5h-1.9l.55 3.85q.075.5.413.825t.787.325"/></symbol><symbol id="i-more-horiz" viewBox="0 0 24 24"><path fill="currentColor" d="M6 14q-.825 0-1.412-.587T4 12t.588-1.412T6 10t1.413.588T8 12t-.587 1.413T6 14m6 0q-.825 0-1.412-.587T10 12t.588-1.412T12 10t1.413.588T14 12t-.587 1.413T12 14m6 0q-.825 0-1.412-.587T16 12t.588-1.412T18 10t1.413.588T20 12t-.587 1.413T18 14"/></symbol></svg>
   <div class="wrap book__grid">
-    <div class="head-l">
+    <div class="head-l book__intro">
       <p class="eyebrow">Parties &amp; private events</p>
       <h2>Bring the candy truck to your party</h2>
-      <p class="book__lede">Park a little nostalgia at your next get-together. Tell us the date, the place and roughly how many guests, and we'll reply by email with availability. We cover Corpus Christi, Rockport, Aransas Pass and Port Aransas, and can travel farther for an added fee.</p>
-      <ul class="occ">
-        <li><span>01</span>Birthday parties</li>
-        <li><span>02</span>Weddings &amp; showers</li>
-        <li><span>03</span>School &amp; church events</li>
-        <li><span>04</span>Company &amp; holiday parties</li>
-        <li><span>05</span>Markets &amp; pop-ups</li>
-      </ul>
+      <p class="book__lede">Birthdays, weddings, school events, company parties and markets. Answer a few quick questions and we'll email you back with availability.</p>
     </div>
-    <form class="form js-preview" name="book-the-truck">
-      <h3>Book the truck</h3>
-      <p>Takes about a minute. Goes straight to our inbox.</p>
-      <div class="row">
-        <div><label for="f-name">Your name</label><input class="field" id="f-name" name="name" autocomplete="name"></div>
-        <div><label for="f-email">Email</label><input class="field" id="f-email" name="email" type="email" autocomplete="email"></div>
+    <form class="form qwiz" id="bookWizard" name="book-the-truck" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-preview novalidate>
+      <input type="hidden" name="form-name" value="book-the-truck">
+      <p class="qwiz__hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="occasion"><input type="hidden" name="guests"><input type="hidden" name="area">
+      <div class="qwiz__top">
+        <h3>Book the truck</h3>
+        <p class="qwiz__count" aria-live="polite">Step <b>1</b> of 5</p>
       </div>
-      <div class="row">
-        <div><label for="f-date">Event date</label><input class="field" id="f-date" name="date" type="date"></div>
-        <div><label for="f-type">Type of event</label>
-          <select class="field" id="f-type" name="type">
-            <option value="">Choose one</option><option>Birthday party</option><option>Wedding or shower</option><option>School or church event</option><option>Company or holiday party</option><option>Market or pop-up</option><option>Something else</option>
-          </select></div>
+      <div class="qwiz__bar" aria-hidden="true"><i></i></div>
+
+      <fieldset class="qwiz__step is-on" data-step="1">
+        <legend>What's the occasion?</legend>
+        <div class="qgrid qgrid--icons"><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="Birthday party"><svg aria-hidden="true"><use href="#i-cake"/></svg><span>Birthday</span></button><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="Wedding or shower"><svg aria-hidden="true"><use href="#i-favorite"/></svg><span>Wedding or shower</span></button><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="School or church event"><svg aria-hidden="true"><use href="#i-school"/></svg><span>School or church</span></button><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="Company or holiday party"><svg aria-hidden="true"><use href="#i-celebration"/></svg><span>Company or holiday</span></button><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="Market or pop-up"><svg aria-hidden="true"><use href="#i-storefront"/></svg><span>Market or pop&#8209;up</span></button><button type="button" class="qopt qopt--icon" data-field="occasion" data-value="Something else"><svg aria-hidden="true"><use href="#i-more-horiz"/></svg><span>Something else</span></button></div>
+      </fieldset>
+
+      <fieldset class="qwiz__step" data-step="2">
+        <legend>When is it?</legend>
+        <label class="qlabel" for="q-date">Event date</label>
+        <input class="field" id="q-date" name="date" type="date">
+        <button type="button" class="btn btn--solid qnext" data-next>Continue</button>
+        <button type="button" class="qlink" data-field="date" data-value="Not sure yet">Not sure of the date yet</button>
+      </fieldset>
+
+      <fieldset class="qwiz__step" data-step="3">
+        <legend>About how many guests?</legend>
+        <div class="qgrid"><button type="button" class="qopt" data-field="guests" data-value="Under 25"><span>Under 25</span></button><button type="button" class="qopt" data-field="guests" data-value="25 to 50"><span>25 to 50</span></button><button type="button" class="qopt" data-field="guests" data-value="50 to 100"><span>50 to 100</span></button><button type="button" class="qopt" data-field="guests" data-value="100+"><span>100 or more</span></button></div>
+      </fieldset>
+
+      <fieldset class="qwiz__step" data-step="4">
+        <legend>Where's the party?</legend>
+        <div class="qgrid"><button type="button" class="qopt" data-field="area" data-value="Corpus Christi"><span>Corpus Christi</span></button><button type="button" class="qopt" data-field="area" data-value="Rockport or Aransas Pass"><span>Rockport or Aransas Pass</span></button><button type="button" class="qopt" data-field="area" data-value="Port Aransas"><span>Port Aransas</span></button><button type="button" class="qopt" data-field="area" data-value="Somewhere else"><span>Somewhere else</span></button></div>
+      </fieldset>
+
+      <fieldset class="qwiz__step" data-step="5">
+        <legend>Where should we send your quote?</legend>
+        <p class="qwiz__far" hidden>Outside the Coastal Bend? No problem. Longer trips have an added travel fee, and we'll include it in your quote.</p>
+        <label class="qlabel" for="q-name">Your name</label>
+        <input class="field" id="q-name" name="name" autocomplete="name" required>
+        <label class="qlabel" for="q-email">Email</label>
+        <input class="field" id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <label class="qlabel" for="q-phone">Phone <em>(optional)</em></label>
+        <input class="field" id="q-phone" name="phone" type="tel" autocomplete="tel">
+        <label class="qlabel" for="q-msg">Anything else? <em>(optional)</em></label>
+        <textarea class="field" id="q-msg" name="message" placeholder="Venue, start time, theme, anything we should know"></textarea>
+        <p class="qwiz__err" role="alert" hidden></p>
+        <button class="btn btn--solid qnext" type="submit">Send my request</button>
+      </fieldset>
+
+      <div class="qwiz__done" hidden>
+        <img src="img/candy.png" width="96" height="41" alt="">
+        <h3>Request sent!</h3>
+        <p>Thanks! We'll email you back with availability.</p>
+        <p class="qwiz__prev" hidden>Preview only: this form starts sending to Sharon's email when the site goes live.</p>
       </div>
-      <div class="row">
-        <div><label for="f-guests">About how many guests?</label><input class="field" id="f-guests" name="guests" inputmode="numeric"></div>
-        <div><label for="f-phone">Phone <em>(optional)</em></label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+
+      <div class="qwiz__foot">
+        <button type="button" class="qback" hidden>&larr; Back</button>
+        <span>Takes about a minute</span>
       </div>
-      <label for="f-where">Where's the event?</label><input class="field" id="f-where" name="where" placeholder="Venue or neighborhood">
-      <label for="f-msg">Anything else?</label><textarea class="field" id="f-msg" name="message" placeholder="Start time, theme, anything we should know"></textarea>
-      <button class="btn btn--solid" type="submit">Send my request</button>
-      <p class="sent" role="status"></p>
-      <p class="form__note">We'll never share your info.</p>
     </form>
+    <div class="book__how">
+      <ul class="occ">
+        <li><span>01</span>Tell us about your event</li>
+        <li><span>02</span>We email you with availability</li>
+        <li><span>03</span>The truck pulls up to your party</li>
+      </ul>
+      <p class="book__area">We cover Corpus Christi, Rockport, Aransas Pass and Port Aransas, and can travel farther for an added fee.</p>
+    </div>
   </div>
 </section>
 
@@ -470,10 +552,51 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   d.querySelector('.drawer__close').addEventListener('click',function(){set(false)});
   d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
-  // preview build: forms are wired to email at launch
-  document.querySelectorAll('.js-preview').forEach(function(f){
-    f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.sent')||f.parentNode.querySelector('.sent');s.textContent='Preview only: this form starts sending to your email when the site goes live.';s.style.display='block'});
-  });
+  // booking wizard: one question per step, taps auto-advance, contact details last
+  var f=document.getElementById('bookWizard');
+  if(f){
+    var steps=f.querySelectorAll('.qwiz__step'),N=steps.length,cur=1,
+        bar=f.querySelector('.qwiz__bar i'),cnt=f.querySelector('.qwiz__count b'),
+        back=f.querySelector('.qback'),err=f.querySelector('.qwiz__err'),
+        date=f.querySelector('#q-date');
+    try{date.min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}catch(e){}
+    function go(n){
+      cur=n;steps.forEach(function(st){st.classList.toggle('is-on',+st.dataset.step===n)});
+      bar.style.width=(n/N*100)+'%';cnt.textContent=n;back.hidden=n===1;
+      f.querySelector('.qwiz__far').hidden=f.elements.area.value!=='Somewhere else';
+      var top=f.getBoundingClientRect().top;
+      if(top<0)f.scrollIntoView({behavior:'smooth',block:'start'});
+      var first=steps[n-1].querySelector('input:not([type=hidden]),.qopt');
+      if(first&&n>1&&window.matchMedia('(hover:hover)').matches)first.focus({preventScroll:true});
+    }
+    f.querySelectorAll('.qopt').forEach(function(b){
+      b.addEventListener('click',function(){
+        f.elements[b.dataset.field].value=b.dataset.value;
+        b.parentNode.querySelectorAll('.qopt').forEach(function(o){o.classList.toggle('is-picked',o===b)});
+        setTimeout(function(){go(cur+1)},230);
+      });
+    });
+    f.querySelector('.qlink').addEventListener('click',function(){date.value='';date.type='text';date.value='Not sure yet';go(3)});
+    f.querySelector('[data-next]').addEventListener('click',function(){
+      if(!date.value){date.focus();date.classList.add('is-bad');return}
+      date.classList.remove('is-bad');go(3)});
+    date.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();f.querySelector('[data-next]').click()}});
+    back.addEventListener('click',function(){if(cur>1)go(cur-1)});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.elements.name.value.trim(),email=f.elements.email.value.trim();
+      if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        err.textContent=!name?'Please add your name.':'Please check your email address.';err.hidden=false;
+        (!name?f.elements.name:f.elements.email).focus();return}
+      err.hidden=true;
+      function done(){f.classList.add('is-done');steps.forEach(function(st){st.classList.remove('is-on')});
+        f.querySelector('.qwiz__done').hidden=false;
+        if(f.hasAttribute('data-preview'))f.querySelector('.qwiz__prev').hidden=false}
+      if(f.hasAttribute('data-preview')){done();return}
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+        .then(done).catch(done);
+    });
+  }
 })();
 </script>
 </body>
