@@ -242,10 +242,13 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .hero__grid{grid-template-columns:1fr;gap:22px;text-align:center}
   .hero h1{font-size:42px;margin:12px 0 16px}
   .hero__lede{margin-inline:auto;font-size:17px}
-  .hero__ctas{justify-content:center;margin-top:24px}
+  /* phone: buttons sit right under the headline so they clear Safari's bottom bar; the intro follows */
+  .hero__text{display:flex;flex-direction:column}
+  .hero__ctas{order:1;justify-content:center;margin-top:0}
+  .hero__lede{order:2;margin-top:26px}
   .hero__ctas .btn{flex:1 1 140px;padding:0 16px}
   /* phone: the arch photo becomes the die-cut truck sticker (same <picture>, so only one image loads) */
-  .hero__photo{order:-1;width:min(440px,92%)}
+  .hero__photo{order:-1;width:min(400px,84%)}
   .arch{border:0;box-shadow:none;border-radius:0;overflow:visible;aspect-ratio:auto;background:none;transform:rotate(-4deg);filter:drop-shadow(0 12px 14px rgba(34,57,79,.22))}
   .arch img{height:auto;object-fit:contain}
   .hero__badge,.hero__candy{display:none}
@@ -322,7 +325,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 
 <section class="hero">
   <div class="wrap hero__grid">
-    <div>
+    <div class="hero__text">
       <p class="eyebrow">Candy Truck in Corpus Christi, TX</p>
       <h1>Candy pop-ups from a classic seafoam VW</h1>
       <p class="hero__lede">Seashore Sweets brings Swedish candy and other favorites to markets, pop&#8209;ups and parties across Corpus Christi and the Coastal Bend. Catch the truck at our next stop, or book it for your own event.</p>
