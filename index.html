@@ -60,7 +60,7 @@ p{margin:0;text-wrap:pretty}
 .stripe-rule{height:10px;background:repeating-linear-gradient(90deg,var(--navy) 0 14px,var(--cream) 14px 28px);border-block:2px solid var(--navy)}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:var(--cream)}
+.hdr{position:sticky;top:0;z-index:90;background:var(--cream)}
 /* pull-down on a phone: a striped layer is pinned behind the page (under the body's cream), so the gap a
    pull-down opens above the awning shows canopy stripes, not blank cream. Fixed = it stays put while the page slides. */
 html{background:var(--cream)}
@@ -75,17 +75,30 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:60vh;z-index:
 .nav a:hover{border-color:var(--sea)}
 .nav .btn{min-height:44px;padding:0 22px;font:700 15px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--cream);border-bottom:2px solid var(--navy)}
 .menu-btn{display:none;align-items:center;gap:10px;background:none;border:0;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);cursor:pointer;padding:10px 0}
-.menu-btn i{display:block;width:22px;height:2px;background:var(--navy);position:relative}
-.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--navy)}
-.menu-btn i::before{top:-7px}.menu-btn i::after{top:7px}
+/* the header stays on top while the drawer slides in under it; the icon morphs from three lines to an X */
+.menu-btn i{display:block;width:22px;height:2px;background:var(--navy);position:relative;border-radius:2px;transition:background-color .2s ease}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;top:0;width:22px;height:2px;border-radius:2px;background:var(--navy);
+  transition:transform .42s cubic-bezier(.65,.05,.36,1)}
+.menu-btn i::before{transform:translateY(-7px)}.menu-btn i::after{transform:translateY(7px)}
+.menu-btn[aria-expanded="true"] i{background-color:transparent}
+.menu-btn[aria-expanded="true"] i::before{transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:rotate(-45deg)}
+.mb-txt{display:grid;justify-items:end}
+.mb-txt span{grid-area:1/1;transition:opacity .25s ease,transform .25s ease}
+.mb-txt span+span{opacity:0;transform:translateY(4px)}
+.menu-btn[aria-expanded="true"] .mb-txt span:first-child{opacity:0;transform:translateY(-4px)}
+.menu-btn[aria-expanded="true"] .mb-txt span+span{opacity:1;transform:none}
+.drawer>.awning-wrap,.drawer__top{visibility:hidden}
 .drawer{position:fixed;inset:0;z-index:80;background:var(--cream);display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .3s ease;visibility:hidden}
 .drawer.open{transform:none;visibility:visible}
 .drawer__top{display:flex;align-items:center;justify-content:space-between;height:78px}
 .drawer__close{background:none;border:0;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);cursor:pointer;padding:10px 0}
-.drawer nav{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4vh}
+/* open menu: links, button and email sit as one block, centered both ways in the space under the header */
+.drawer>.wrap{flex:1;display:flex;flex-direction:column;padding-bottom:70px}
+.drawer nav{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto}
 .drawer nav a{font:400 34px/1.35 var(--display);color:var(--navy);text-decoration:none}
-.drawer .btn{margin:28px auto 0;width:min(320px,100%)}
-.drawer__mail{margin-top:18px;text-align:center;font-size:15px}
+.drawer .btn{display:flex;margin:28px auto 0;width:min(320px,100%)}
+.drawer__mail{margin:18px 0 auto;text-align:center;font-size:15px}
 
 /* hero */
 .hero{padding:44px 0 72px}
@@ -286,7 +299,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .ftr__base{justify-content:center;text-align:center}
   .ftr__base nav{justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.menu-btn i,.menu-btn i::before,.menu-btn i::after,.mb-txt span{transition:none}}
 </style>
 </head>
 <body>
@@ -305,7 +318,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
       <a href="#faq">FAQ</a>
       <a class="btn btn--solid" href="#book">Book the Truck</a>
     </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu <i></i></button>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span class="mb-txt" aria-hidden="true"><span>Menu</span><span>Close</span></span><i></i></button>
   </div>
 </header>
 
@@ -559,7 +572,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 (function(){
   var d=document.getElementById('drawer'),b=document.querySelector('.menu-btn');
   function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
-  b.addEventListener('click',function(){set(true)});
+  b.addEventListener('click',function(){set(!d.classList.contains('open'))});
   d.querySelector('.drawer__close').addEventListener('click',function(){set(false)});
   d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
