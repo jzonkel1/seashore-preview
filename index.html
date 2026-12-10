@@ -61,8 +61,10 @@ p{margin:0;text-wrap:pretty}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:var(--cream)}
-/* the awning stripes keep going up past the top of the page, so a pull-down on a phone shows canopy, not blank cream */
-.hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;pointer-events:none;
+/* pull-down on a phone: a striped layer is pinned behind the page (under the body's cream), so the gap a
+   pull-down opens above the awning shows canopy stripes, not blank cream. Fixed = it stays put while the page slides. */
+html{background:var(--cream)}
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:60vh;z-index:-1;pointer-events:none;
   background:repeating-linear-gradient(90deg,var(--navy) 0 22px,var(--paper) 22px 44px)}
 .hdr__bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
 .hdr__logo{display:flex;align-items:center;gap:12px;text-decoration:none}
