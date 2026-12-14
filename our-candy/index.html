@@ -716,25 +716,29 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   function measure(){w=mq.matches?tr.children[cards.length].offsetLeft-tr.children[0].offsetLeft:0}
   function draw(){if(!w)return;x=((x%w)+w)%w;tr.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'}
   addEventListener('resize',measure);measure();
-  vp.addEventListener('pointerdown',function(e){if(!w)return;drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:x,lx:e.clientX,lt:e.timeStamp,on:false};v=0;speed=0});
+  vp.addEventListener('pointerdown',function(e){if(!w)return;drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:x,lx:e.clientX,lt:e.timeStamp,seen:performance.now(),on:false};v=0;speed=0});
   vp.addEventListener('pointermove',function(e){
     if(!drag||e.pointerId!==drag.id)return;
+    drag.seen=performance.now();
     var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
     if(!drag.on){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag.on=true;try{vp.setPointerCapture(e.pointerId)}catch(_){}}else return}
     var dt=e.timeStamp-drag.lt;if(dt>0)v=v*0.5+(-(e.clientX-drag.lx)/dt)*0.5;
     drag.lx=e.clientX;drag.lt=e.timeStamp;x=drag.ox-dx;draw()});
   function end(e){if(!drag||e.pointerId!==drag.id)return;
     if(!drag.on||e.timeStamp-drag.lt>80)v=0;
-    v=Math.max(-3,Math.min(3,v));drag=null;pauseUntil=performance.now()+1800}
+    v=Math.max(-3,Math.min(3,v));drag=null;pauseUntil=performance.now()+700}
+  function letGo(){if(drag){drag=null;v=Math.max(-3,Math.min(3,v));pauseUntil=performance.now()+700}}
   vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
+  ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(t){addEventListener(t,function(e){if(drag&&(e.pointerId===undefined||e.pointerId===drag.id))setTimeout(letGo,0)},{passive:true})});
   function tick(t){
     var dt=last?Math.min(t-last,50):0;last=t;
     if(!mq.matches){if(tr.style.transform){tr.style.transform='';x=0}w=0}
     else{
       if(!w)measure();
+      if(drag&&t-drag.seen>4000)drag=null; // never stay stuck if a finger-up got lost
       if(!drag){
-        if(Math.abs(v)>0.01){x+=v*dt;v*=Math.pow(0.95,dt/16.7);pauseUntil=t+1800}
-        else{v=0;if(!still.matches&&!document.hidden&&t>pauseUntil){speed=Math.min(SPEED,speed+SPEED*dt/900);x+=speed*dt}}
+        if(Math.abs(v)>0.03){x+=v*dt;v*=Math.pow(0.94,dt/16.7);pauseUntil=t+700}
+        else{v=0;if(!still.matches&&!document.hidden&&t>pauseUntil){speed=Math.min(SPEED,speed+SPEED*dt/600);x+=speed*dt}}
         draw();
       }
     }
