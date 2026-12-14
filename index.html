@@ -159,6 +159,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 .jars{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .jar{background:var(--paper);border:2px solid var(--navy);border-radius:120px 120px 18px 18px;padding:34px 20px 26px;text-align:center}
 .jar img{width:82px;margin:0 auto 16px}
+.jar .jar__ph{width:130px;height:130px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);margin:0 auto 18px}
 .jar h3{font-size:28px}
 .jar p{font-size:15px;color:#4A5D6E;margin-top:8px;text-wrap:balance}
 .rotate{margin-top:34px;text-align:center;font-size:16px;color:#4A5D6E}
@@ -292,6 +293,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .jars{grid-template-columns:1fr 1fr;gap:14px}
   .jar{padding:26px 12px 20px}
   .jar img{width:64px}
+  .jar .jar__ph{width:100px;height:100px}
   .jar h3{font-size:23px}
   .jar p{font-size:14px}
   .ftr__grid{grid-template-columns:1fr;text-align:center}
@@ -497,10 +499,10 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
       <p>Lots of Swedish candy, much of it dye-free. The lineup rotates, so there's usually something new to try at every stop.</p>
     </div>
     <div class="jars">
-      <div class="jar"><img src="img/candy.png" width="82" height="35" alt=""><h3>Swedish</h3><p>Our favorite, and many are dye-free</p></div>
-      <div class="jar"><img src="img/candy-sea.png" width="82" height="35" alt=""><h3>Sour</h3><p>For the pucker&#8209;up crowd</p></div>
-      <div class="jar"><img src="img/candy.png" width="82" height="35" alt=""><h3>Chewy</h3><p>Gummies and soft bites</p></div>
-      <div class="jar"><img src="img/candy-sea.png" width="82" height="35" alt=""><h3>Sweet</h3><p>Classic, fruity, easy favorites</p></div>
+      <div class="jar"><img class="jar__ph" src="img/candy/swedish-fish.webp" width="130" height="130" alt="" loading="lazy"><h3>Swedish</h3><p>Our favorite, and many are dye-free</p></div>
+      <div class="jar"><img class="jar__ph" src="img/candy/sour-raspberry-shots.webp" width="130" height="130" alt="" loading="lazy"><h3>Sour</h3><p>For the pucker&#8209;up crowd</p></div>
+      <div class="jar"><img class="jar__ph" src="img/candy/happy-chews-wild-red-berries.webp" width="130" height="130" alt="" loading="lazy"><h3>Chewy</h3><p>Gummies and soft bites</p></div>
+      <div class="jar"><img class="jar__ph" src="img/candy/jumbo-marshmallow-mushrooms.webp" width="130" height="130" alt="" loading="lazy"><h3>Sweet</h3><p>Classic, fruity, easy favorites</p></div>
     </div>
     <p class="rotate">Want to know what's on the truck this week? Check the schedule above, then come say hi. <a href="our-candy/">More about our candy</a></p>
   </div>

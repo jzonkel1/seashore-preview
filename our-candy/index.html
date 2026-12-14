@@ -159,6 +159,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 .jars{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .jar{background:var(--paper);border:2px solid var(--navy);border-radius:120px 120px 18px 18px;padding:34px 20px 26px;text-align:center}
 .jar img{width:82px;margin:0 auto 16px}
+.jar .jar__ph{width:130px;height:130px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);margin:0 auto 18px}
 .jar h3{font-size:28px}
 .jar p{font-size:15px;color:#4A5D6E;margin-top:8px;text-wrap:balance}
 .rotate{margin-top:34px;text-align:center;font-size:16px;color:#4A5D6E}
@@ -292,6 +293,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .jars{grid-template-columns:1fr 1fr;gap:14px}
   .jar{padding:26px 12px 20px}
   .jar img{width:64px}
+  .jar .jar__ph{width:100px;height:100px}
   .jar h3{font-size:23px}
   .jar p{font-size:14px}
   .ftr__grid{grid-template-columns:1fr;text-align:center}
@@ -349,6 +351,13 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 .tjar h2{font-size:clamp(34px,3.6vw,44px)}
 .tjar__tag{margin-top:8px;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--sea-deep)}
 .tjar p.tjar__txt{margin:14px auto 0;max-width:24em;color:#3B4F62}
+.tjar .tjar__ph{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);margin:0 auto 20px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ccard{background:var(--paper);border:2px solid var(--navy);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ccard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--navy);background:#fff}
+.ccard__body{padding:16px 18px 20px}
+.ccard h3{font-size:23px;line-height:1.15;text-wrap:balance}
+.ccard p{margin-top:8px;font-size:15px;line-height:1.5;color:#4A5D6E}
 .quote{max-width:860px;margin:0 auto;text-align:center}
 .quote blockquote{margin:0;font:400 clamp(26px,3vw,36px)/1.3 var(--display);color:var(--navy);text-wrap:balance}
 .quote cite{display:block;margin-top:18px;font:600 15px/1 var(--label);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--sea-deep)}
@@ -417,6 +426,14 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 @media (max-width:400px){
   .stop h3{font-size:23px}
 }
+@media (max-width:1000px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){.cgrid{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (max-width:560px){
+  .ccard__body{padding:12px 12px 16px}
+  .ccard h3{font-size:19px}
+  .ccard p{font-size:14px}
+  .tjar .tjar__ph{width:120px;height:120px}
+}
 </style>
 </head>
 <body>
@@ -480,10 +497,34 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
       <h2>Four kinds of candy, one little truck</h2>
     </div>
     <div class="tjars">
-      <article class="tjar"><img src="../img/candy.png" width="96" height="41" alt=""><h2>Swedish</h2><p class="tjar__tag">Our family favorite</p><p class="tjar__txt">Swedish candy is the heart of the truck. Many Swedish candies are dye&#8209;free, which is a big reason we love them.</p></article>
-      <article class="tjar"><img src="../img/candy-sea.png" width="96" height="41" alt=""><h2>Sour</h2><p class="tjar__tag">For the pucker&#8209;up crowd</p><p class="tjar__txt">Sour candy for anyone who likes a little zing with their sweet.</p></article>
-      <article class="tjar"><img src="../img/candy.png" width="96" height="41" alt=""><h2>Chewy</h2><p class="tjar__tag">Gummies and soft bites</p><p class="tjar__txt">Gummies and soft, chewy candy, from fruity to classic.</p></article>
-      <article class="tjar"><img src="../img/candy-sea.png" width="96" height="41" alt=""><h2>Sweet</h2><p class="tjar__tag">Classic, fruity, easy favorites</p><p class="tjar__txt">Easy favorites for kids, grown&#8209;ups and everyone in between.</p></article>
+      <article class="tjar"><img class="tjar__ph" src="../img/candy/swedish-fish.webp" width="150" height="150" alt="" loading="lazy"><h2>Swedish</h2><p class="tjar__tag">Our family favorite</p><p class="tjar__txt">Swedish candy is the heart of the truck. Many Swedish candies are dye&#8209;free, which is a big reason we love them.</p></article>
+      <article class="tjar"><img class="tjar__ph" src="../img/candy/sour-raspberry-shots.webp" width="150" height="150" alt="" loading="lazy"><h2>Sour</h2><p class="tjar__tag">For the pucker&#8209;up crowd</p><p class="tjar__txt">Sour candy for anyone who likes a little zing with their sweet.</p></article>
+      <article class="tjar"><img class="tjar__ph" src="../img/candy/happy-chews-wild-red-berries.webp" width="150" height="150" alt="" loading="lazy"><h2>Chewy</h2><p class="tjar__tag">Gummies and soft bites</p><p class="tjar__txt">Gummies and soft, chewy candy, from fruity to classic.</p></article>
+      <article class="tjar"><img class="tjar__ph" src="../img/candy/jumbo-marshmallow-mushrooms.webp" width="150" height="150" alt="" loading="lazy"><h2>Sweet</h2><p class="tjar__tag">Classic, fruity, easy favorites</p><p class="tjar__txt">Easy favorites for kids, grown&#8209;ups and everyone in between.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="favorites">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">A peek inside the jars</p>
+      <h2>Some of our favorites</h2>
+      <p>The lineup rotates, so not every candy is on every trip. Here are some you might find on the truck.</p>
+    </div>
+    <div class="cgrid">
+      <article class="ccard"><img src="../img/candy/bonbon-strawberry-soft-bites.webp" width="560" height="560" alt="BonBon Strawberry Soft Bites" loading="lazy"><div class="ccard__body"><h3>BonBon Strawberry Soft Bites</h3><p>Soft strawberry bites with a light sugar coat.</p></div></article>
+      <article class="ccard"><img src="../img/candy/watermelon-skulls.webp" width="560" height="560" alt="Watermelon Skulls" loading="lazy"><div class="ccard__body"><h3>Watermelon Skulls</h3><p>Red and green gummy skulls in watermelon flavor, rolled in sugar.</p></div></article>
+      <article class="ccard"><img src="../img/candy/bubs-wild-strawberry.webp" width="560" height="560" alt="BUBS Wild Strawberry" loading="lazy"><div class="ccard__body"><h3>BUBS Wild Strawberry</h3><p>Pink and white wild strawberry ovals from BUBS of Sweden.</p></div></article>
+      <article class="ccard"><img src="../img/candy/jumbo-marshmallow-mushrooms.webp" width="560" height="560" alt="Jumbo Marshmallow Mushrooms" loading="lazy"><div class="ccard__body"><h3>Jumbo Marshmallow Mushrooms</h3><p>Big, fluffy marshmallow mushrooms with a sugary pink cap.</p></div></article>
+      <article class="ccard"><img src="../img/candy/marshmallow-butterflies.webp" width="560" height="560" alt="Marshmallow Butterflies" loading="lazy"><div class="ccard__body"><h3>Marshmallow Butterflies</h3><p>Fluffy blue and white marshmallow butterflies.</p></div></article>
+      <article class="ccard"><img src="../img/candy/filled-blue-raspberry-hearts.webp" width="560" height="560" alt="Filled Blue Raspberry Hearts" loading="lazy"><div class="ccard__body"><h3>Filled Blue Raspberry Hearts</h3><p>Sugar-coated blue raspberry hearts with a soft filling.</p></div></article>
+      <article class="ccard"><img src="../img/candy/sour-raspberry-shots.webp" width="560" height="560" alt="Sour Raspberry Shots" loading="lazy"><div class="ccard__body"><h3>Sour Raspberry Shots</h3><p>Little sour raspberry gummies with a sugary coat.</p></div></article>
+      <article class="ccard"><img src="../img/candy/swedish-fish.webp" width="560" height="560" alt="Swedish Fish" loading="lazy"><div class="ccard__body"><h3>Swedish Fish</h3><p>The classic chewy fish, in red, orange, yellow and green.</p></div></article>
+      <article class="ccard"><img src="../img/candy/rambo-twists.webp" width="560" height="560" alt="Rambo Twists" loading="lazy"><div class="ccard__body"><h3>Rambo Twists</h3><p>Red and white striped twists with a pinwheel in the middle.</p></div></article>
+      <article class="ccard"><img src="../img/candy/kissy-lips.webp" width="560" height="560" alt="Kissy Lips" loading="lazy"><div class="ccard__body"><h3>Kissy Lips</h3><p>Bright red gummy lips.</p></div></article>
+      <article class="ccard"><img src="../img/candy/stardust.webp" width="560" height="560" alt="Stardust" loading="lazy"><div class="ccard__body"><h3>Stardust</h3><p>Red and blue gummy stars rolled in sugar.</p></div></article>
+      <article class="ccard"><img src="../img/candy/happy-chews-wild-red-berries.webp" width="560" height="560" alt="Happy Chews Wild Red Berries" loading="lazy"><div class="ccard__body"><h3>Happy Chews Wild Red Berries</h3><p>Chewy candy-coated bites in wild red berry flavors.</p></div></article>
     </div>
   </div>
 </section>
