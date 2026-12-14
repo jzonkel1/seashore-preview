@@ -353,7 +353,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 .tjar__tag{margin-top:8px;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--sea-deep)}
 .tjar p.tjar__txt{margin:14px auto 0;max-width:24em;color:#3B4F62}
 .tjar .tjar__ph{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);margin:0 auto 20px}
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cgrid__track{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .ccard{background:var(--paper);border:2px solid var(--navy);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .ccard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--navy);background:#fff}
 .ccard__body{padding:16px 18px 20px}
@@ -437,16 +437,17 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 @media (max-width:400px){
   .stop h3{font-size:23px}
 }
-@media (max-width:1000px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1000px){.cgrid__track{grid-template-columns:repeat(3,1fr)}}
 /* desktop never shows the marquee's copies */
 .ccard[data-clone]{display:none}
 @media (max-width:820px){
-  .cgrid{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
-    width:100vw;margin-inline:calc(50% - 50vw);padding:4px 0 8px;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
-            mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
-  .cgrid::-webkit-scrollbar{display:none}
-  .cgrid .ccard{flex:0 0 min(58vw,260px)}
+  .cgrid{position:relative;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden;touch-action:pan-y;padding:4px 0 8px}
+  .cgrid::before,.cgrid::after{content:"";position:absolute;top:0;bottom:0;width:26px;z-index:2;pointer-events:none}
+  .cgrid::before{left:0;background:linear-gradient(90deg,var(--cream),rgba(253,246,231,0))}
+  .cgrid::after{right:0;background:linear-gradient(270deg,var(--cream),rgba(253,246,231,0))}
+  .cgrid__track{display:flex;gap:14px;width:max-content;will-change:transform;backface-visibility:hidden}
+  .cgrid .ccard{flex:0 0 min(58vw,260px);-webkit-user-select:none;user-select:none}
+  .cgrid .ccard img{pointer-events:none;-webkit-user-drag:none}
   .cgrid .ccard[data-clone]{display:flex}
   .cgrid__hint{display:block}
 }
@@ -534,7 +535,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
       <h2>Some of our favorites</h2>
       <p>The lineup rotates, so not every candy is on every trip. Here are some you might find on the truck.</p>
     </div>
-    <div class="cgrid" data-marquee>
+    <div class="cgrid" data-marquee><div class="cgrid__track">
       <article class="ccard"><img src="../img/candy/bonbon-strawberry-soft-bites.webp" width="560" height="560" alt="BonBon Strawberry Soft Bites" loading="lazy"><div class="ccard__body"><h3>BonBon Strawberry Soft Bites</h3><p>Soft strawberry bites with a light sugar coat.</p></div></article>
       <article class="ccard"><img src="../img/candy/watermelon-skulls.webp" width="560" height="560" alt="Watermelon Skulls" loading="lazy"><div class="ccard__body"><h3>Watermelon Skulls</h3><p>Red and green gummy skulls in watermelon flavor, rolled in sugar.</p></div></article>
       <article class="ccard"><img src="../img/candy/bubs-wild-strawberry.webp" width="560" height="560" alt="BUBS Wild Strawberry" loading="lazy"><div class="ccard__body"><h3>BUBS Wild Strawberry</h3><p>Pink and white wild strawberry ovals from BUBS of Sweden.</p></div></article>
@@ -547,7 +548,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
       <article class="ccard"><img src="../img/candy/kissy-lips.webp" width="560" height="560" alt="Kissy Lips" loading="lazy"><div class="ccard__body"><h3>Kissy Lips</h3><p>Bright red gummy lips.</p></div></article>
       <article class="ccard"><img src="../img/candy/stardust.webp" width="560" height="560" alt="Stardust" loading="lazy"><div class="ccard__body"><h3>Stardust</h3><p>Red and blue gummy stars rolled in sugar.</p></div></article>
       <article class="ccard"><img src="../img/candy/happy-chews-wild-red-berries.webp" width="560" height="560" alt="Happy Chews Wild Red Berries" loading="lazy"><div class="ccard__body"><h3>Happy Chews Wild Red Berries</h3><p>Chewy candy-coated bites in wild red berry flavors.</p></div></article>
-    </div>
+    </div></div>
     <p class="cgrid__hint" aria-hidden="true">Swipe for more &rarr;</p>
   </div>
 </section>
@@ -703,28 +704,39 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
 })();
 
 (function(){
-  var row=document.querySelector('[data-marquee]');if(!row)return;
-  var cards=[].slice.call(row.children);
+  // phones: the favorites drift left forever; swipe either way, it glides, then drifts again.
+  // Moves with transform (no whole-pixel steps) and wraps by one set of cards, which looks identical.
+  var vp=document.querySelector('[data-marquee]');if(!vp)return;
+  var tr=vp.querySelector('.cgrid__track'),cards=[].slice.call(tr.children);
   cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('data-clone','');k.setAttribute('aria-hidden','true');
-    var im=k.querySelector('img');if(im)im.alt='';row.appendChild(k)});
+    var im=k.querySelector('img');if(im)im.alt='';tr.appendChild(k)});
+  [].forEach.call(tr.querySelectorAll('img'),function(i){i.loading='eager';i.draggable=false});
   var mq=matchMedia('(max-width:820px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
-  var pos=0,held=false,wait=0,last=0,SPEED=22; // px per second
-  function loopW(){return row.children[cards.length].offsetLeft-row.children[0].offsetLeft}
-  function hold(){held=true;clearTimeout(wait)}
-  function letGo(){clearTimeout(wait);wait=setTimeout(function(){pos=row.scrollLeft;held=false},2500)}
-  row.addEventListener('touchstart',hold,{passive:true});
-  row.addEventListener('touchend',letGo,{passive:true});
-  row.addEventListener('pointerdown',hold);
-  row.addEventListener('pointerup',letGo);
-  row.addEventListener('mouseenter',hold);
-  row.addEventListener('mouseleave',letGo);
-  // a swipe that carries past either end jumps back by one set, so it never runs out
-  row.addEventListener('scroll',function(){if(!held)return;var w=loopW();
-    if(row.scrollLeft>=w)row.scrollLeft-=w;else if(row.scrollLeft<=0)row.scrollLeft+=w});
+  var SPEED=0.022,x=0,v=0,speed=0,w=0,drag=null,pauseUntil=0,last=0;
+  function measure(){w=mq.matches?tr.children[cards.length].offsetLeft-tr.children[0].offsetLeft:0}
+  function draw(){if(!w)return;x=((x%w)+w)%w;tr.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'}
+  addEventListener('resize',measure);measure();
+  vp.addEventListener('pointerdown',function(e){if(!w)return;drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:x,lx:e.clientX,lt:e.timeStamp,on:false};v=0;speed=0});
+  vp.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.on){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag.on=true;try{vp.setPointerCapture(e.pointerId)}catch(_){}}else return}
+    var dt=e.timeStamp-drag.lt;if(dt>0)v=v*0.5+(-(e.clientX-drag.lx)/dt)*0.5;
+    drag.lx=e.clientX;drag.lt=e.timeStamp;x=drag.ox-dx;draw()});
+  function end(e){if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.on||e.timeStamp-drag.lt>80)v=0;
+    v=Math.max(-3,Math.min(3,v));drag=null;pauseUntil=performance.now()+1800}
+  vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
   function tick(t){
-    var dt=last?Math.min(t-last,64):0;last=t;
-    if(mq.matches&&!still.matches&&!held&&!document.hidden){
-      var w=loopW();pos+=SPEED*dt/1000;if(pos>=w)pos-=w;row.scrollLeft=Math.round(pos);
+    var dt=last?Math.min(t-last,50):0;last=t;
+    if(!mq.matches){if(tr.style.transform){tr.style.transform='';x=0}w=0}
+    else{
+      if(!w)measure();
+      if(!drag){
+        if(Math.abs(v)>0.01){x+=v*dt;v*=Math.pow(0.95,dt/16.7);pauseUntil=t+1800}
+        else{v=0;if(!still.matches&&!document.hidden&&t>pauseUntil){speed=Math.min(SPEED,speed+SPEED*dt/900);x+=speed*dt}}
+        draw();
+      }
     }
     requestAnimationFrame(tick);
   }
