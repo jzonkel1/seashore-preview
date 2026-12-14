@@ -75,7 +75,7 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:60vh;z-index:
 .nav a{font:600 15px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
 .nav a:hover{border-color:var(--sea)}
 .nav .btn{min-height:44px;padding:0 22px;font:700 15px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--cream);border-bottom:2px solid var(--navy)}
-.menu-btn{display:none;align-items:center;gap:10px;background:none;border:0;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);cursor:pointer;padding:10px 0}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;background:none;border:0;font:600 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);cursor:pointer;padding:10px 0}
 /* the header stays on top while the drawer slides in under it; the icon morphs from three lines to an X */
 .menu-btn i{display:block;width:22px;height:2px;background:var(--navy);position:relative;border-radius:2px;transition:background-color .2s ease}
 .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;top:0;width:22px;height:2px;border-radius:2px;background:var(--navy);
@@ -300,8 +300,9 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .ftr__brand img{margin:0 auto}
   .ftr__brand p{margin-inline:auto}
   .social--ftr{justify-content:center}
-  .ftr__base{justify-content:center;text-align:center}
-  .ftr__base nav{justify-content:center}
+  .ftr__base{justify-content:center;text-align:center;gap:4px}
+  .ftr__base nav{justify-content:center;gap:0 6px}
+  .ftr__base nav a,.ftr__base>a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.menu-btn i,.menu-btn i::before,.menu-btn i::after,.mb-txt span{transition:none}}
 
@@ -402,7 +403,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .story__grid .about__sticker{width:min(400px,86%);margin:0 auto}
   .letter{text-align:left}
   .letter p:first-child{font-size:24px}
-  .tjars{grid-template-columns:1fr}
+  .tjars{grid-template-columns:1fr 1fr;gap:14px}
   .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .shots .photo-spot{padding:14px}
   .shots .photo-spot span{font-size:18px}
@@ -421,7 +422,16 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .stop__links{grid-column:1/-1;flex-direction:row}
   .stop__links .btn{flex:1;padding:0 10px}
   .sched__note{flex-direction:column;text-align:center}
-  .tjar{padding:38px 22px 28px}
+  .tjar{padding:26px 12px 20px;border-radius:110px 110px 18px 18px}
+  .tjar h2{font-size:26px}
+  .tjar__tag{font-size:13px;line-height:1.35;letter-spacing:.08em}
+  .tjar p.tjar__txt{font-size:14px;line-height:1.5;margin-top:10px}
+  .quote .eyebrow+blockquote{margin-top:14px}
+  .vals{gap:14px}
+  .val{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:center;text-align:left;padding:18px 18px}
+  .val img{width:56px;margin:0;grid-row:span 2}
+  .val h3{font-size:23px;align-self:end}
+  .val p{margin-top:2px;font-size:15px;align-self:start}
 }
 @media (max-width:400px){
   .stop h3{font-size:23px}
@@ -432,7 +442,7 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   .ccard__body{padding:12px 12px 16px}
   .ccard h3{font-size:19px}
   .ccard p{font-size:14px}
-  .tjar .tjar__ph{width:120px;height:120px}
+  .tjar .tjar__ph{width:96px;height:96px;margin-bottom:14px}
 }
 </style>
 </head>
@@ -563,7 +573,8 @@ textarea.field{min-height:120px;padding:14px 16px;resize:vertical}
   function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
   b.addEventListener('click',function(){set(!d.classList.contains('open'))});
   d.querySelector('.drawer__close').addEventListener('click',function(){set(false)});
-  d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){var u=new URL(a.href,location.href);if(u.pathname===location.pathname)set(false)})});
+  window.addEventListener('pageshow',function(){set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
   // booking wizard: one question per step, taps auto-advance, contact details last
   var f=document.getElementById('bookWizard');
